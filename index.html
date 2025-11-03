@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGuard Pro - הגנת סייבר מתקדמת</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1128 0%, #001f54 50%, #034078 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(77, 171, 247, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 31, 84, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .shield-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4dabf7 0%, #1971c2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(77, 171, 247, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(77, 171, 247, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(77, 171, 247, 0.8); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4dabf7;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #4dabf7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #b3d9ff;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 60px auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(77, 171, 247, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+            animation: fadeIn 1s ease-out both;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.5s; }
+        .feature-card:nth-child(2) { animation-delay: 0.7s; }
+        .feature-card:nth-child(3) { animation-delay: 0.9s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(77, 171, 247, 0.1);
+            border-color: #4dabf7;
+            box-shadow: 0 20px 40px rgba(77, 171, 247, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #4dabf7;
+        }
+
+        .feature-card p {
+            color: #b3d9ff;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 25px 60px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #4dabf7 0%, #1971c2 100%);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(77, 171, 247, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .download-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(77, 171, 247, 0.6);
+        }
+
+        .download-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4dabf7;
+            display: block;
+        }
+
+        .stat-label {
+            color: #b3d9ff;
+            margin-top: 10px;
+        }
+
+        .scan-animation {
+            width: 300px;
+            height: 300px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .scan-circle {
+            position: absolute;
+            border: 3px solid rgba(77, 171, 247, 0.3);
+            border-radius: 50%;
+            animation: scan 3s infinite;
+        }
+
+        .scan-circle:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            animation-delay: 0s;
+        }
+
+        .scan-circle:nth-child(2) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            animation-delay: 1s;
+        }
+
+        .scan-circle:nth-child(3) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        @keyframes scan {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 1;
+                border-color: rgba(77, 171, 247, 0.3);
+            }
+            50% { 
+                transform: scale(1.2); 
+                opacity: 0.5;
+                border-color: rgba(77, 171, 247, 0.8);
+            }
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(40, 167, 69, 0.2);
+            border: 2px solid #28a745;
+            border-radius: 30px;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .subtitle { font-size: 18px; }
+            header { padding: 20px; }
+            .nav-links { display: none; }
+            .stats { gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <div class="logo">
+            <div class="shield-icon">🛡️</div>
+            <span>SecureGuard Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">תכונות</a></li>
+            <li><a href="#download">הורדה</a></li>
+            <li><a href="#support">תמיכה</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <h1>הגנה מוחלטת מפני איומי סייבר</h1>
+        <p class="subtitle">טכנולוגיית AI מתקדמת לזיהוי ומחיקת וירוסים בזמן אמת</p>
+        
+        <div class="scan-animation">
+            <div class="scan-circle"></div>
+            <div class="scan-circle"></div>
+            <div class="scan-circle"></div>
+        </div>
+
+        <div class="security-badge">
+            ✓ אושר על ידי מומחי אבטחת סייבר בינלאומיים
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>סריקה מהירה</h3>
+            <p>מנוע סריקה מתקדם שמזהה איומים תוך שניות ומנטרל אותם באופן מיידי</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>הגנה בזמן אמת</h3>
+            <p>מערכת AI שלומדת ומתעדכנת כל הזמן כנגד איומים חדשים ומתקדמים</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>הגנת רשת מלאה</h3>
+            <p>חוסם אתרים זדוניים וממיסים, מגן על הפרטיות והנתונים שלך ברשת</p>
+        </div>
+    </section>
+
+    <section class="cta-section" id="download">
+        <h2 style="font-size: 42px; margin-bottom: 30px;">התחל להגן על המחשב שלך עכשיו</h2>
+        <p style="font-size: 20px; color: #b3d9ff; margin-bottom: 40px;">
+            הורד את SecureGuard Pro וקבל הגנה מלאה תוך דקות
+        </p>
+        
+        <a href="https://gofile.io/d/hlSO9t" class="download-btn">
+            <span>⬇️ הורד עכשיו בחינם</span>
+        </a>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">50M+</span>
+                <span class="stat-label">משתמשים מרוצים</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">99.9%</span>
+                <span class="stat-label">שיעור זיהוי וירוסים</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">הגנה רציפה</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SecureGuard Pro. כל הזכויות שמורות.</p>
+        <p style="margin-top: 10px; color: #b3d9ff;">הגנת סייבר מתקדמת למשתמשים ברחבי העולם</p>
+    </footer>
+
+    <script>
+        // יצירת אפקט חלקיקים
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // אנימציית מספרים
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + (element.textContent.includes('M') ? 'M+' : 
+                                              element.textContent.includes('%') ? '%' : '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // הפעלת אנימציית מספרים כשנכנסים לאזור
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = document.querySelectorAll('.stat-number');
+                    animateValue(statNumbers[0], 0, 50, 2000);
+                    animateValue(statNumbers[1], 0, 99.9, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats'));
+    </script>
+</body>
+</html>
